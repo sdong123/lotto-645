@@ -745,6 +745,182 @@ header.top {
   .hero-balls { gap: 5px; }
   .ball.sm { width: 28px; height: 28px; font-size: 12px; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   ShowDalMall 유입 허브 푸터 (3개 사이트 상호 링크 · 쇼달몰 배너 · 쿠팡파트너스 고지)
+   ※ 자동 갱신 스크립트는 이 스타일 블록과 아래 footer.hub 블록을 건드리지 않는다.
+   ═══════════════════════════════════════════════════════════════ */
+.hub {
+  --hub-radius: 18px;
+  --hub-ad-radius: 16px;
+  --hub-ink: #1C2333;
+  --hub-quiet: #5D5447;
+  --hub-line: #DFD3BF;
+  --hub-card: #FFFCF7;
+  --hub-soft: #EFE7D8;
+  --hub-key: #1C2333;
+  --hub-on-key: #FFFFFF;
+  --hub-note: #6A5F50;
+  --hub-tab-shadow: 0 2px 8px rgba(0,0,0,.2);
+  --hub-now-bg: rgba(255,255,255,.2);
+  --hub-now-fg: #FFFFFF;
+  --hub-ad-border: rgba(212,175,55,.42);
+  display: block;
+  margin: 22px 0 0;
+  padding: 14px 0 calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hub-line);
+  font-family: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.4;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.hub *, .hub *::before, .hub *::after { box-sizing: border-box; }
+/* 톤: 로또 6/45 — 클린 화이트 */
+.hub.tone-lotto {
+  --hub-line: #E4E7EB;
+  --hub-card: #FFFFFF;
+  --hub-soft: #F1F3F5;
+  --hub-ink: #111214;
+  --hub-quiet: #5F656D;
+  --hub-key: #111214;
+  --hub-on-key: #FFFFFF;
+  --hub-note: #5F656D;
+  --hub-tab-shadow: 0 2px 8px rgba(17,18,20,.24);
+  --hub-now-bg: rgba(255,255,255,.16);
+  --hub-now-fg: #FFFFFF;
+  --hub-ad-border: rgba(212,175,55,.42);
+  --hub-ad-radius: 20px;
+}
+/* 톤: 로또 6/45 — 클린 다크 (사이트의 prefers-color-scheme 자동 전환에 맞춤, 골드 테두리 강화) */
+@media (prefers-color-scheme: dark) {
+  .hub.tone-lotto {
+    --hub-line: rgba(255,255,255,.10);
+    --hub-card: #1B1D22;
+    --hub-soft: rgba(255,255,255,.08);
+    --hub-ink: #F4F5F7;
+    --hub-quiet: #B4B9C3;
+    --hub-key: #F4F5F7;
+    --hub-on-key: #111214;
+    --hub-note: #8E95A1;
+    --hub-tab-shadow: 0 2px 10px rgba(0,0,0,.5);
+    --hub-now-bg: rgba(0,0,0,.10);
+    --hub-now-fg: #111214;
+    --hub-ad-border: rgba(212,175,55,.68);
+    --hub-ad-radius: 20px;
+  }
+}
+
+/* 1) 서로 이동 탭 (3개) */
+.hub .hub-nav {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+  padding: 5px; border-radius: var(--hub-radius);
+  background: var(--hub-card); border: 1px solid var(--hub-line);
+  box-shadow: 0 1px 2px rgba(0,0,0,.03);
+}
+.hub .hub-tab {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 56px; min-width: 0; padding: 6px 4px;
+  border-radius: calc(var(--hub-radius) - 5px);
+  color: var(--hub-quiet); text-decoration: none;
+  font-size: clamp(11px, 3.4vw, 12.5px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15;
+  white-space: nowrap;
+  transition: background .15s ease, color .15s ease, transform .12s ease;
+}
+.hub .hub-tab:hover { background: var(--hub-soft); color: var(--hub-ink); }
+.hub .hub-tab:active { transform: scale(.97); }
+.hub .hub-tab:focus-visible { outline: 2px solid var(--hub-key); outline-offset: 2px; }
+.hub .hub-tab[aria-current="page"] {
+  background: var(--hub-key); color: var(--hub-on-key);
+  box-shadow: var(--hub-tab-shadow);
+}
+.hub .hub-tab[aria-current="page"]:hover { background: var(--hub-key); color: var(--hub-on-key); }
+.hub .hub-tab[aria-current="page"]::after {
+  content: "현재";
+  position: absolute; top: 4px; right: 5px;
+  font-size: 8.5px; font-weight: 800; line-height: 1; letter-spacing: 0;
+  padding: 2px 3px; border-radius: 4px;
+  background: var(--hub-now-bg); color: var(--hub-now-fg);
+}
+.hub .hub-emoji { font-size: 19px; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.hub .hub-tab-label { display: block; }
+
+/* 2) ShowDalMall 배너 카드 */
+.hub .hub-ad {
+  position: relative; margin-top: 10px; padding: 13px 13px 12px;
+  border-radius: var(--hub-ad-radius);
+  background:
+    radial-gradient(130% 170% at 100% 0%, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 46%),
+    linear-gradient(155deg, #13253f 0%, #10203a 46%, #031236 100%);
+  border: 1px solid var(--hub-ad-border);
+  color: #FFFFFF; overflow: hidden;
+  box-shadow: 0 14px 26px -18px rgba(3,18,54,.72), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.hub .hub-ad-main { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.hub .hub-ad-mark {
+  width: 44px; height: 44px; border-radius: 50%; flex: 0 0 44px;
+  background-image: url("data:image/webp;base64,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");
+  background-size: cover; background-position: center;
+  border: 1.5px solid rgba(212,175,55,.55);
+  box-shadow: 0 0 0 3px rgba(212,175,55,.08);
+}
+.hub .hub-ad-text { min-width: 0; }
+.hub .hub-ad-kicker { margin: 0; font-size: 9.5px; font-weight: 800; letter-spacing: .17em; line-height: 1; color: #d4af37; }
+.hub .hub-ad-title { margin: 4px 0 0; font-size: 15px; font-weight: 800; letter-spacing: -.02em; line-height: 1.28; color: #FFFFFF; word-break: keep-all; }
+.hub .hub-ad-sub { margin: 2px 0 0; font-size: 11px; font-weight: 500; line-height: 1.4; color: #A9B4C6; word-break: keep-all; }
+.hub .hub-ad-actions { display: flex; align-items: center; gap: 8px; margin-top: 11px; }
+.hub .hub-ad-cta {
+  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 46px; padding: 0 14px; border-radius: 12px;
+  background: linear-gradient(180deg, #5bd8b5 0%, #45c4a0 100%);
+  color: #04241c; text-decoration: none;
+  font-size: 14px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 8px 16px -8px rgba(69,196,160,.75);
+  transition: transform .12s ease, filter .15s ease;
+}
+.hub .hub-ad-cta:hover { filter: brightness(1.05); }
+.hub .hub-ad-cta:active { transform: scale(.97); }
+.hub .hub-ad-cta:focus-visible, .hub .hub-ad-ig:focus-visible { outline: 2px solid #d4af37; outline-offset: 2px; }
+.hub .hub-ad-arrow { flex-shrink: 0; }
+.hub .hub-ad-ig {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
+  min-height: 46px; padding: 0 10px; border-radius: 12px;
+  border: 1px solid rgba(212,175,55,.28); background: rgba(212,175,55,.08);
+  color: #e3c878; text-decoration: none;
+  font-size: 11.5px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+  transition: background .15s ease, transform .12s ease;
+}
+.hub .hub-ad-ig:hover { background: rgba(212,175,55,.15); }
+.hub .hub-ad-ig:active { transform: scale(.97); }
+
+/* 3) 쿠팡파트너스 필수 고지 (11px, 대비 4.5:1 이상) */
+.hub .hub-note {
+  margin: 8px 2px 0; padding: 0;
+  font-size: 11px; font-weight: 500; line-height: 1.45; letter-spacing: -.005em;
+  color: var(--hub-note); text-align: center;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+
+/* 데스크톱 폭: 탭·배너를 가로로 펼침 */
+@media (min-width: 700px) {
+  .hub .hub-nav { display: flex; gap: 6px; padding: 6px; }
+  .hub .hub-tab { flex: 1 1 0; flex-direction: row; gap: 7px; min-height: 50px; padding: 6px 12px; font-size: 13.5px; }
+  .hub .hub-tab[aria-current="page"]::after { top: 4px; right: 7px; }
+  .hub .hub-ad { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 16px; }
+  .hub .hub-ad-main { flex: 1 1 auto; }
+  .hub .hub-ad-title { font-size: 16px; }
+  .hub .hub-ad-actions { margin-top: 0; flex: 0 0 auto; }
+  .hub .hub-ad-cta { flex: 0 0 auto; padding: 0 20px; }
+}
+@media (max-width: 380px) {
+  .hub .hub-tab { min-height: 54px; }
+  .hub .hub-ad-ig span { display: none; }
+  .hub .hub-ad-ig { padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub *, .hub *::before, .hub *::after { transition: none !important; animation: none !important; }
+}
+/* ─── ShowDalMall 유입 허브 푸터 끝 ─── */
 </style>
 </head>
 <body>
@@ -933,6 +1109,46 @@ header.top {
     동행복권 공식 추첨 결과 기준 (<span id="foot-range">996회~1256회</span>, 최근 5년).<br>
     통계와 추천 번호는 재미·참고용이며 다음 회차 당첨을 보장하지 않아요.
   </div>
+  <!-- ShowDalMall 유입 허브 푸터: START -->
+  <footer class="hub tone-lotto" aria-label="다른 사이트와 쇼달몰 안내">
+    <nav class="hub-nav" aria-label="다른 사이트로 이동">
+      <a class="hub-tab" href="https://sdong123.github.io/kl-tojeong/" target="_blank" rel="noopener">
+        <span class="hub-emoji" aria-hidden="true">🔮</span>
+        <span class="hub-tab-label">오늘의 운세</span>
+      </a>
+      <a class="hub-tab" href="https://sdong123.github.io/gtk-morning-news/" target="_blank" rel="noopener">
+        <span class="hub-emoji" aria-hidden="true">📰</span>
+        <span class="hub-tab-label">GTK 아침뉴스</span>
+      </a>
+      <a class="hub-tab" href="https://sdong123.github.io/lotto-645/" aria-current="page" target="_blank" rel="noopener">
+        <span class="hub-emoji" aria-hidden="true">🎱</span>
+        <span class="hub-tab-label">로또 6/45</span>
+      </a>
+    </nav>
+
+    <section class="hub-ad" aria-label="쇼달몰 추천">
+      <div class="hub-ad-main">
+        <span class="hub-ad-mark" role="img" aria-label="쇼달몰 로고"></span>
+        <div class="hub-ad-text">
+          <p class="hub-ad-kicker">SHOWDALMALL</p>
+          <p class="hub-ad-title">완도 미역 · 이불 · 홍삼 셀렉트샵</p>
+          <p class="hub-ad-sub">쇼달몰 오늘의 추천 특가 · 생활용품까지 한눈에</p>
+        </div>
+      </div>
+      <div class="hub-ad-actions">
+        <a class="hub-ad-cta" href="https://link.inpock.co.kr/showdalmall" target="_blank" rel="noopener sponsored">
+          <span>쇼달몰에서 보기</span><svg class="hub-ad-arrow" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="hub-ad-ig" href="https://www.instagram.com/showdalmall/" target="_blank" rel="noopener" aria-label="인스타그램 @showdalmall">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor"/></svg><span>@showdalmall</span>
+        </a>
+      </div>
+    </section>
+
+    <p class="hub-note">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </footer>
+  <!-- ShowDalMall 유입 허브 푸터: END -->
+
 </div>
 
 <script src="data.js"></script>
