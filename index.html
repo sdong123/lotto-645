@@ -6,9 +6,10 @@
 <title>GTK 당첨 로또번호!</title>
 <style>
 :root {
+  color-scheme: light;
   --ground: #F6F7F9;
   --card: #FFFFFF;
-  --fill: #F1F3F5;
+  --fill: #EFF1F4;
   --text: #111214;
   --quiet: #5F656D;
   --faint: #8C929B;
@@ -24,21 +25,7 @@
   --ball-4: #6E7480;
   --ball-5: #2EA043;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: #101114;
-    --card: #1B1D22;
-    --fill: rgb(255 255 255 / .08);
-    --text: #F4F5F7;
-    --quiet: #B4B9C3;
-    --faint: #7E8490;
-    --key: #F4F5F7;
-    --on-key: #111214;
-    --red: #FF6B6E;
-    --green: #4ADE80;
-    --amber: #FBBF24;
-  }
-}
+/* 밝은 라이트 톤 고정: 휴대폰 다크 모드에서도 항상 밝은 흰 배경으로 표시 */
 * { box-sizing: border-box; }
 html, body {
   margin: 0;
@@ -169,7 +156,7 @@ header.top {
 
 /* Hero Card with dark backdrop */
 .hero {
-  background: radial-gradient(120% 120% at 15% 0%, #2A3550 0%, #1A2130 45%, #14181F 100%);
+  background: linear-gradient(150deg, #1E4B8F 0%, #12315F 100%);
   color: #FFFFFF;
   border-radius: 22px;
   padding: 20px 18px;
@@ -791,25 +778,7 @@ header.top {
   --hub-ad-border: rgba(212,175,55,.42);
   --hub-ad-radius: 20px;
 }
-/* 톤: 로또 6/45 — 클린 다크 (사이트의 prefers-color-scheme 자동 전환에 맞춤, 골드 테두리 강화) */
-@media (prefers-color-scheme: dark) {
-  .hub.tone-lotto {
-    --hub-line: rgba(255,255,255,.10);
-    --hub-card: #1B1D22;
-    --hub-soft: rgba(255,255,255,.08);
-    --hub-ink: #F4F5F7;
-    --hub-quiet: #B4B9C3;
-    --hub-key: #F4F5F7;
-    --hub-on-key: #111214;
-    --hub-note: #8E95A1;
-    --hub-tab-shadow: 0 2px 10px rgba(0,0,0,.5);
-    --hub-now-bg: rgba(0,0,0,.10);
-    --hub-now-fg: #111214;
-    --hub-ad-border: rgba(212,175,55,.68);
-    --hub-ad-radius: 20px;
-  }
-}
-
+/* 톤: 로또 6/45 — 클린 화이트 고정 (다크 모드에서도 밝은 톤 유지) */
 /* 1) 서로 이동 탭 (3개) */
 .hub .hub-nav {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
@@ -921,6 +890,27 @@ header.top {
   .hub *, .hub *::before, .hub *::after { transition: none !important; animation: none !important; }
 }
 /* ─── ShowDalMall 유입 허브 푸터 끝 ─── */
+/* ═══ 상단 사이트 전환 바 (3개 사이트 바로가기 · 1줄 슬림) ═══ */
+.tsw {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: calc(2px + env(safe-area-inset-top)) 10px 2px;
+  min-height: 40px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E4E7EB;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+.tsw::-webkit-scrollbar { display: none; }
+.tsw-link {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 36px; padding: 0 13px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1;
+  color: #5F656D; text-decoration: none; white-space: nowrap;
+  transition: background 120ms ease-out, color 120ms ease-out, transform 100ms ease-out;
+}
+.tsw-link:active { transform: scale(.97); }
+.tsw-link[aria-current="page"] { background: #111214; color: #FFFFFF; }
+.tsw-ico { font-size: 13px; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 </style>
 </head>
 <body>
@@ -931,6 +921,13 @@ header.top {
   <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
 </svg>
 
+<!-- 상단 사이트 전환 바: START -->
+<nav class="tsw" aria-label="사이트 바로가기">
+  <a class="tsw-link" href="https://sdong123.github.io/kl-tojeong/" target="_blank" rel="noopener"><span class="tsw-ico" aria-hidden="true">🔮</span>운세</a>
+  <a class="tsw-link" href="https://sdong123.github.io/gtk-morning-news/" target="_blank" rel="noopener"><span class="tsw-ico" aria-hidden="true">📰</span>아침뉴스</a>
+  <a class="tsw-link" href="https://sdong123.github.io/lotto-645/" aria-current="page" target="_blank" rel="noopener"><span class="tsw-ico" aria-hidden="true">🎱</span>로또</a>
+</nav>
+<!-- 상단 사이트 전환 바: END -->
 <div class="app">
   <header class="top">
     <div class="brand">
@@ -1032,7 +1029,7 @@ header.top {
         </div>
       </div>
 
-      <button class="btn-primary" id="btn-generate" type="button">5게임 추천받기</button>
+      <button class="btn-primary" id="btn-generate" type="button">영험한 로또번호 받기</button>
     </div>
 
     <div class="card">
@@ -1111,21 +1108,6 @@ header.top {
   </div>
   <!-- ShowDalMall 유입 허브 푸터: START -->
   <footer class="hub tone-lotto" aria-label="다른 사이트와 쇼달몰 안내">
-    <nav class="hub-nav" aria-label="다른 사이트로 이동">
-      <a class="hub-tab" href="https://sdong123.github.io/kl-tojeong/" target="_blank" rel="noopener">
-        <span class="hub-emoji" aria-hidden="true">🔮</span>
-        <span class="hub-tab-label">오늘의 운세</span>
-      </a>
-      <a class="hub-tab" href="https://sdong123.github.io/gtk-morning-news/" target="_blank" rel="noopener">
-        <span class="hub-emoji" aria-hidden="true">📰</span>
-        <span class="hub-tab-label">GTK 아침뉴스</span>
-      </a>
-      <a class="hub-tab" href="https://sdong123.github.io/lotto-645/" aria-current="page" target="_blank" rel="noopener">
-        <span class="hub-emoji" aria-hidden="true">🎱</span>
-        <span class="hub-tab-label">로또 6/45</span>
-      </a>
-    </nav>
-
     <section class="hub-ad" aria-label="쇼달몰 추천">
       <div class="hub-ad-main">
         <span class="hub-ad-mark" role="img" aria-label="쇼달몰 로고"></span>
